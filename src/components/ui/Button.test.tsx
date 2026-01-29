@@ -29,13 +29,13 @@ describe('Button', () => {
 
   it('applies variant styles', () => {
     const { rerender } = render(<Button variant="primary">Primary</Button>);
-    expect(screen.getByText('Primary')).toHaveClass('bg-blue-500');
+    expect(screen.getByText('Primary')).toHaveClass('bg-indigo-500');
 
     rerender(<Button variant="secondary">Secondary</Button>);
-    expect(screen.getByText('Secondary')).toHaveClass('bg-gray-200');
+    expect(screen.getByText('Secondary')).toHaveClass('bg-slate-100');
 
     rerender(<Button variant="danger">Danger</Button>);
-    expect(screen.getByText('Danger')).toHaveClass('bg-red-500');
+    expect(screen.getByText('Danger')).toHaveClass('bg-rose-500');
   });
 
   it('applies size styles', () => {

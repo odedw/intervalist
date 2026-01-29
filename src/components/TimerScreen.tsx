@@ -115,11 +115,11 @@ export function TimerScreen() {
   // Show countdown screen
   if (timerState === 'countdown') {
     return (
-      <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center text-white">
-        <p className="text-xl text-gray-400 mb-4">Get Ready</p>
-        <div className="text-9xl font-bold">{countdownRemaining}</div>
+      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center text-slate-50">
+        <p className="text-xl text-slate-400 mb-4">Get Ready</p>
+        <div className="text-9xl font-bold timer-display">{countdownRemaining}</div>
         <CountdownButton
-          className="mt-8 text-gray-400"
+          className="mt-8 text-slate-400"
           onClick={handleAbort}
         >
           Cancel
@@ -139,10 +139,10 @@ export function TimerScreen() {
   const isRest = currentInterval.isRest;
 
   return (
-    <div className={`min-h-screen flex flex-col ${isRest ? 'bg-green-50' : 'bg-gray-50'}`}>
+    <div className={`min-h-screen flex flex-col ${isRest ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-slate-50 dark:bg-slate-900'}`}>
       {/* Header */}
       <header className="px-4 py-3 flex items-center justify-center">
-        <span className="text-base font-semibold text-gray-700">
+        <span className={`text-base font-semibold ${isRest ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}`}>
           {currentIntervalNumber} of {totalIntervals}
         </span>
       </header>
@@ -153,18 +153,19 @@ export function TimerScreen() {
           progress={progress}
           size={280}
           strokeWidth={16}
-          progressColor={isRest ? 'stroke-green-500' : 'stroke-blue-500'}
+          progressColor={isRest ? 'stroke-emerald-500 dark:stroke-emerald-400' : 'stroke-indigo-500 dark:stroke-indigo-400'}
+          backgroundColor={isRest ? 'stroke-emerald-200 dark:stroke-emerald-900/50' : 'stroke-slate-200 dark:stroke-slate-700'}
         >
           <div className="text-center w-full">
-            <p className={`text-lg font-medium mb-2 ${isRest ? 'text-green-600' : 'text-gray-600'}`}>
+            <p className={`text-lg font-medium mb-2 ${isRest ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400'}`}>
               {currentInterval.name}
               {!isRest && currentInterval.totalRepeats > 1 && (
-                <span className="text-gray-400 ml-1">
+                <span className="text-slate-400 dark:text-slate-500 ml-1">
                   ({currentInterval.repeatNumber}/{currentInterval.totalRepeats})
                 </span>
               )}
             </p>
-            <p className={`text-5xl font-bold tabular-nums ${isRest ? 'text-green-700' : 'text-gray-900'}`}>
+            <p className={`text-5xl timer-display ${isRest ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-900 dark:text-slate-50'}`}>
               {formatTime(timeRemaining)}
             </p>
           </div>
@@ -172,25 +173,23 @@ export function TimerScreen() {
 
         {/* Paused indicator */}
         {isPaused && (
-          <div className="mt-6 px-4 py-2 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
+          <div className="mt-6 px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm font-medium">
             Paused
           </div>
         )}
       </main>
 
       {/* Control bar */}
-      <div className="safe-area-bottom">
-        <ControlBar
-          isPaused={isPaused}
-          onPause={handlePause}
-          onResume={handleResume}
-          onPrevious={previousInterval}
-          onNext={nextInterval}
-          onAbort={handleAbort}
-          canGoPrevious={currentIntervalIndex > 0 || timeRemaining < (currentInterval?.durationSeconds ?? 0) - 3}
-          canGoNext={currentIntervalIndex < executionIntervals.length - 1}
-        />
-      </div>
+      <ControlBar
+        isPaused={isPaused}
+        onPause={handlePause}
+        onResume={handleResume}
+        onPrevious={previousInterval}
+        onNext={nextInterval}
+        onAbort={handleAbort}
+        canGoPrevious={currentIntervalIndex > 0 || timeRemaining < (currentInterval?.durationSeconds ?? 0) - 3}
+        canGoNext={currentIntervalIndex < executionIntervals.length - 1}
+      />
     </div>
   );
 }

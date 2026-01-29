@@ -8,13 +8,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className = '', variant = 'primary', size = 'md', children, ...props }, ref) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+      'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed dark:focus:ring-offset-slate-900';
 
     const variants = {
-      primary: 'bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500',
-      secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500',
-      danger: 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500',
-      ghost: 'bg-transparent text-gray-600 hover:bg-gray-100 focus:ring-gray-500',
+      primary: 'bg-indigo-500 text-white hover:bg-indigo-600 focus:ring-indigo-500 dark:bg-indigo-400 dark:text-slate-900 dark:hover:bg-indigo-300',
+      secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200 focus:ring-slate-500 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
+      danger: 'bg-rose-500 text-white hover:bg-rose-600 focus:ring-rose-500 dark:bg-rose-400 dark:hover:bg-rose-500',
+      ghost: 'bg-transparent text-slate-500 hover:bg-slate-100 focus:ring-slate-500 dark:text-slate-400 dark:hover:bg-slate-800',
     };
 
     const sizes = {

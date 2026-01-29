@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-family-sans: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Custom base styles */
 @layer base {
   html {
@@ -10,7 +14,8 @@
   }
   
   body {
-    @apply antialiased bg-gray-50;
+    @apply antialiased bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-50 font-sans;
+    font-family: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
     /* Prevent pull-to-refresh on mobile */
     overscroll-behavior-y: contain;
     /* Prevent iOS bounce effect */
@@ -68,4 +73,11 @@
 /* Smooth transitions for timer state changes */
 .timer-transition {
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Timer display typography */
+.timer-display {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }

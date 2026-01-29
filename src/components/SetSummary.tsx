@@ -13,9 +13,9 @@ export function SetSummary() {
 
   if (!set) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-500 mb-4">Set not found</p>
+          <p className="text-slate-500 dark:text-slate-400 mb-4">Set not found</p>
           <Link to="/">
             <Button>Go Home</Button>
           </Link>
@@ -40,22 +40,22 @@ export function SetSummary() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-4">
+      <header className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center gap-4">
         <button
           onClick={() => navigate('/')}
-          className="p-2 -ml-2 text-gray-600 hover:text-gray-900"
+          className="p-2 -ml-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50"
           aria-label="Go back"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </button>
-        <h1 className="text-lg font-semibold text-gray-900 flex-1 truncate">{set.name}</h1>
+        <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-50 flex-1 truncate">{set.name}</h1>
         <Link
           to={`/set/${set.id}/edit`}
-          className="p-2 text-gray-600 hover:text-gray-900"
+          className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50"
           aria-label="Edit set"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -72,49 +72,49 @@ export function SetSummary() {
       {/* Content */}
       <main className="flex-1 p-4">
         {/* Summary stats */}
-        <div className="bg-white rounded-xl p-4 mb-4 border border-gray-200">
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-4 mb-4 border border-slate-200 dark:border-slate-700">
           <div className="grid grid-cols-3 gap-4 text-center">
             <div>
-              <p className="text-2xl font-bold text-gray-900">{totalIntervals}</p>
-              <p className="text-sm text-gray-500">Intervals</p>
+              <p className="text-2xl font-bold text-slate-900 dark:text-slate-50">{totalIntervals}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Intervals</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-900">{formatDuration(totalDuration)}</p>
-              <p className="text-sm text-gray-500">Total Time</p>
+              <p className="text-2xl font-bold text-slate-900 dark:text-slate-50">{formatDuration(totalDuration)}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Total Time</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-900">{set.restBetweenIntervals}s</p>
-              <p className="text-sm text-gray-500">Rest</p>
+              <p className="text-2xl font-bold text-slate-900 dark:text-slate-50">{set.restBetweenIntervals}s</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Rest</p>
             </div>
           </div>
         </div>
 
         {/* Intervals list */}
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-          <h2 className="px-4 py-3 bg-gray-50 text-sm font-medium text-gray-700 border-b border-gray-200">
+        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <h2 className="px-4 py-3 bg-slate-50 dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
             Intervals
           </h2>
           {set.intervals.length === 0 ? (
-            <div className="p-8 text-center text-gray-500">
+            <div className="p-8 text-center text-slate-500 dark:text-slate-400">
               <p>No intervals in this set.</p>
-              <Link to={`/set/${set.id}/edit`} className="text-blue-500 hover:underline mt-2 inline-block">
+              <Link to={`/set/${set.id}/edit`} className="text-indigo-500 dark:text-indigo-400 hover:underline mt-2 inline-block">
                 Add intervals
               </Link>
             </div>
           ) : (
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-700">
               {set.intervals.map((interval, index) => (
                 <li key={interval.id} className="px-4 py-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-600 text-xs font-medium flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-medium flex items-center justify-center">
                       {index + 1}
                     </span>
-                    <span className="font-medium text-gray-900">{interval.name}</span>
+                    <span className="font-medium text-slate-900 dark:text-slate-50">{interval.name}</span>
                   </div>
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-slate-500 dark:text-slate-400">
                     {formatDuration(interval.durationSeconds)}
                     {interval.repeatCount > 1 && (
-                      <span className="ml-1 text-gray-400">× {interval.repeatCount}</span>
+                      <span className="ml-1 text-slate-400 dark:text-slate-500">× {interval.repeatCount}</span>
                     )}
                   </div>
                 </li>
@@ -125,7 +125,7 @@ export function SetSummary() {
       </main>
 
       {/* Actions */}
-      <div className="p-4 bg-white border-t border-gray-200 safe-area-bottom">
+      <div className="p-4 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 safe-area-bottom">
         <div className="flex gap-3">
           <Button variant="danger" onClick={handleDelete} className="flex-1">
             Delete

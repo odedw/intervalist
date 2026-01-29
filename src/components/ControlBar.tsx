@@ -22,14 +22,14 @@ export function ControlBar({
   canGoNext = true,
 }: ControlBarProps) {
   return (
-    <div className="flex items-center justify-between px-4 py-4 bg-white border-t border-gray-200">
+    <div className="flex items-center justify-between px-4 py-4 safe-area-bottom">
       {/* Abort button */}
       <Button
         variant="ghost"
         size="icon"
         onClick={onAbort}
         aria-label="Abort"
-        className="text-red-500 hover:bg-red-50"
+        className="text-rose-500 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20"
       >
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

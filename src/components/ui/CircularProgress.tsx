@@ -19,8 +19,8 @@ export function CircularProgress({
   progress,
   size = 256,
   strokeWidth = 12,
-  progressColor = 'stroke-blue-500',
-  backgroundColor = 'stroke-gray-200',
+  progressColor = 'stroke-indigo-500 dark:stroke-indigo-400',
+  backgroundColor = 'stroke-slate-200 dark:stroke-slate-800',
   children,
 }: CircularProgressProps) {
   const radius = (size - strokeWidth) / 2;
