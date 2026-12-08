@@ -49,7 +49,7 @@ export function expandIntervalsForExecution(
  * Calculates the total duration of a set (work time only, excluding rest).
  */
 export function calculateTotalDuration(
-  intervals: Interval[],
+  intervals: Pick<Interval, 'durationSeconds' | 'repeatCount'>[],
   _restBetweenIntervals?: number
 ): number {
   if (intervals.length === 0) return 0;
@@ -66,6 +66,6 @@ export function calculateTotalDuration(
 /**
  * Counts the total number of non-rest intervals (accounting for repeats).
  */
-export function countTotalIntervals(intervals: Interval[]): number {
+export function countTotalIntervals(intervals: Pick<Interval, 'repeatCount'>[]): number {
   return intervals.reduce((sum, interval) => sum + interval.repeatCount, 0);
 }

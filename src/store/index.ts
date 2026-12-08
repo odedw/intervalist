@@ -9,6 +9,7 @@ import type {
   ExecutionInterval,
 } from '@/types';
 import { expandIntervalsForExecution } from '@/utils/intervals';
+import type { SharedSet } from '@/utils/share';
 
 interface TimerStore {
   // Persisted state
@@ -28,6 +29,7 @@ interface TimerStore {
   updateSet: (id: string, updates: Partial<Omit<TimerSet, 'id' | 'createdAt'>>) => void;
   deleteSet: (id: string) => void;
   getSet: (id: string) => TimerSet | undefined;
+  importSets: (sets: SharedSet[]) => void;
 
   // Interval management actions
   addInterval: (setId: string, interval: Omit<Interval, 'id'>) => string;
@@ -110,6 +112,18 @@ export const useStore = create<TimerStore>()(
 
       getSet: (id) => {
         return get().sets.find((s) => s.id === id);
+      },
+
+      importSets: (incoming) => {
+        const now = new Date().toISOString();
+        const newSets: TimerSet[] = incoming.map((s) => ({
+          ...s,
+          id: uuidv4(),
+          intervals: s.intervals.map((i) => ({ ...i, id: uuidv4() })),
+          createdAt: now,
+          updatedAt: now,
+        }));
+        set((state) => ({ sets: [...state.sets, ...newSets] }));
       },
 
       // Interval management
